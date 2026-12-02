@@ -15,11 +15,16 @@ namespace MohawkGame2D
         float radius = 50;
         float height; //from center of base circle to center of head circle
         float fullHeight = 150; //while not ducking
-        float duckHeight = 50; //while ducking
+        float duckHeight = 100; //while ducking
         float angle = 0; //0 = upward, positive = clockwise; in degrees for ease of understanding
         static float degree = MathF.PI / 180; //to convert from rad to degrees
-        float moveSpeed = 100;
+        float moveSpeed = 200;
         float tiltSpeed = 50;
+        float fallTiltScale = 0.5f;
+        bool onGround = true;
+        float gravity = 300;
+        float vertSpeed = 0;
+        float jumpStrength = 300;
 
         public void Setup()
         {
@@ -39,15 +44,38 @@ namespace MohawkGame2D
             //left tilt and move
             if (Input.IsKeyboardKeyDown(KeyboardKey.Left)) {
                 angle -= tiltSpeed * Time.DeltaTime;
+                basePosition.X -= moveSpeed * Time.DeltaTime;
             }
             //right tilt and move
             if (Input.IsKeyboardKeyDown(KeyboardKey.Right)) {
                 angle += tiltSpeed * Time.DeltaTime;
+                basePosition.X += moveSpeed * Time.DeltaTime;
+            }
+
+            //duck
+            if (Input.IsKeyboardKeyDown(KeyboardKey.Down)) height = duckHeight;
+            else height = fullHeight; //reset height when not pressing down
+
+            //jump, only when on ground
+            if (Input.IsKeyboardKeyPressed(KeyboardKey.Up) && onGround) {
+                vertSpeed = jumpStrength;
+                onGround = false;
             }
         }
 
         //any other calculations or logic, inluding physics
         void Logic() {
+            //constain angle to between -180 and 180
+            if (angle > 180) angle -= 360;
+            if (angle < -180) angle += 360;
+
+            //keep tilting to 'fall over'
+            angle += angle * fallTiltScale * Time.DeltaTime;
+
+            //vertical motion
+            if (!onGround) vertSpeed -= gravity * Time.DeltaTime;
+            basePosition.Y -= vertSpeed * Time.DeltaTime;
+
             //find the positions for the head and body
             //head
             headPosition.X = basePosition.X + height * MathF.Sin(angle * degree);
