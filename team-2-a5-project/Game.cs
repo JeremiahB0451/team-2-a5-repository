@@ -5,25 +5,20 @@ using System.Numerics;
 // The namespace your code is in.
 namespace MohawkGame2D
 {
-    /// <summary>
-    ///     Your game code goes inside this class!
-    /// </summary>
+
     public class Game
     {
-        /// <summary>
-        ///     Setup runs once before the game loop begins.
-        /// </summary>
+        Player player = new Player();
         public void Setup()
         {
-
+            Window.SetSize(1920, 1080);
+            player.Setup();
         }
 
-        /// <summary>
-        ///     Update runs every frame.
-        /// </summary>
         public void Update()
         {
-
+            Window.ClearBackground(Color.White);
+            player.Update();
         }
     }
 
