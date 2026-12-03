@@ -22,9 +22,11 @@ namespace MohawkGame2D
         float tiltSpeed = 50;
         float fallTiltScale = 0.5f;
         bool onGround = true;
-        float gravity = 300;
+        float gravity = 500;
         float vertSpeed = 0;
         float jumpStrength = 300;
+        float jumpHoldStrength = 300;
+        bool jumping = false;
 
         public void Setup()
         {
@@ -60,7 +62,12 @@ namespace MohawkGame2D
             if (Input.IsKeyboardKeyPressed(KeyboardKey.Up) && onGround) {
                 vertSpeed = jumpStrength;
                 onGround = false;
+                jumping = true;
             }
+            //jump higher by holding down the button; keep increasing the velocity, slower than gravity
+            if (Input.IsKeyboardKeyDown(KeyboardKey.Up) && jumping) vertSpeed += jumpHoldStrength * Time.DeltaTime;
+            //stop when the button is released
+            if (Input.IsKeyboardKeyReleased(KeyboardKey.Up)) jumping = false;
         }
 
         //any other calculations or logic, inluding physics
@@ -75,6 +82,9 @@ namespace MohawkGame2D
             //vertical motion
             if (!onGround) vertSpeed -= gravity * Time.DeltaTime;
             basePosition.Y -= vertSpeed * Time.DeltaTime;
+
+            //stop jumping when peak is reached
+            if (vertSpeed <= 0) jumping = false;
 
             //find the positions for the head and body
             //head
