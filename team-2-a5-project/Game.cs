@@ -1,29 +1,31 @@
-﻿// Include the namespaces (code libraries) you need below.
-using System;
+﻿using System;
 using System.Numerics;
 
-// The namespace your code is in.
 namespace MohawkGame2D
 {
-    /// <summary>
-    ///     Your game code goes inside this class!
-    /// </summary>
     public class Game
     {
-        /// <summary>
-        ///     Setup runs once before the game loop begins.
-        /// </summary>
         public void Setup()
         {
+            // Retrieve game directory
+            string currentDirectory = System.IO.Directory.GetCurrentDirectory();
+            Console.WriteLine(currentDirectory);
 
+            // Window settings
+            Window.SetSize(1920, 1080);
+            Window.ClearBackground(Color.OffWhite);
         }
 
-        /// <summary>
-        ///     Update runs every frame.
-        /// </summary>
         public void Update()
         {
-
+            // Loading sprites
+            Texture2D standing = Graphics.LoadTexture("../../../../assets/graphics/standing.png");
+            Texture2D crouching = Graphics.LoadTexture("../../../../assets/graphics/crouching.png");
+            Texture2D banana = Graphics.LoadTexture("../../../../assets/graphics/banana.png");
+            Vector2 position = Vector2.Zero;
+            Graphics.Draw(standing, position);
+            Graphics.Draw(crouching, position);
+            Graphics.Draw(banana, position);
         }
     }
 
