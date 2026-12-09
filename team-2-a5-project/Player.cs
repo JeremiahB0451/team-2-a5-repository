@@ -28,7 +28,7 @@ namespace MohawkGame2D
         float jumpStrength = 300;
         float jumpHoldStrength = 300;
         bool jumping = false;
-        bool gameOver = false;
+        public bool gameOver = false;
 
         public void Setup(float ground)
         {
