@@ -2,28 +2,40 @@
 using System;
 using System.Numerics;
 
-// The namespace your code is in.
+
 namespace MohawkGame2D
 {
-    /// <summary>
-    ///     Your game code goes inside this class!
-    /// </summary>
+    
     public class Game
     {
-        /// <summary>
-        ///     Setup runs once before the game loop begins.
-        /// </summary>
+        Obstacle[] obsticles = new Obstacle[10];
+        float ground = 800; //y position of the ground
+        float spawntimer = 3;
         public void Setup()
         {
 
         }
 
-        /// <summary>
-        ///     Update runs every frame.
-        /// </summary>
         public void Update()
         {
+            //spawn new obsticle every few seconds
+            spawntimer -= Time.DeltaTime;
+            if (spawntimer <= 0) {
+                spawntimer = 3;
+                //create a new obsticle at the fisrt avalable posotion in the array
+                for (int i = 0; i < obsticles.Length; i++) {
+                    if (obsticles[i] != null) continue;
+                    obsticles[i] = new Obstacle();
+                    obsticles[i].Setup(ground);
+                    return;
+                }
+            }
 
+            //draw all existing obsticles
+            for (int i = 0; i < obsticles.Length; i++) {
+                    if (obsticles[i] == null) continue;
+                    obsticles[i].Update();
+            }
         }
     }
 
