@@ -78,6 +78,8 @@ namespace MohawkGame2D
 
             //keep tilting to 'fall over'
             angle += angle * fallTiltScale * Time.DeltaTime;
+            //if this made it upside down, snap the ange to 180
+            if (angle > 180 || angle < -180) angle = 180;
 
             //vertical motion
             if (!onGround) vertSpeed -= gravity * Time.DeltaTime;
