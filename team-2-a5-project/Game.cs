@@ -53,6 +53,11 @@ namespace MohawkGame2D
 
             player.basePosition.X -= scrollSpeed * Time.DeltaTime;
             player.Update(obsticles);
+
+            //placeholder visual for ground
+            Draw.SetLineColor(Color.Black);
+            Draw.SetLineSize(1);
+            Draw.Line(0, ground, Window.Width, ground);
         }
     }
 
