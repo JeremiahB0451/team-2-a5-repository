@@ -8,30 +8,31 @@ namespace MohawkGame2D
         Player player = new Player();
         Obstacle[] obsticles = new Obstacle[10];
         float ground = 800; //y position of the ground
-        float spawntimer = 3;
+        float scrollSpeed = 20;
+        float spawnTimer = 3; //value here is starting value
+        float spawnRate = 20; //time between spawns
         Texture2D standing;
         Texture2D crouching;
         Texture2D banana;
         public void Setup()
         {
-            player.Setup();
+            player.Setup(ground);
             standing = Graphics.LoadTexture("../../../../assets/graphics/standing.png");
             crouching = Graphics.LoadTexture("../../../../assets/graphics/crouching.png");
             banana = Graphics.LoadTexture("../../../../assets/graphics/banana.png");
 
             // Window settings
             Window.SetSize(1920, 1080);
-            Window.ClearBackground(Color.OffWhite);
         }
 
         public void Update()
         {
             Window.ClearBackground(Color.White);
-            player.Update();
+
             //spawn new obsticle every few seconds
-            spawntimer -= Time.DeltaTime;
-            if (spawntimer <= 0) {
-                spawntimer = 3;
+            spawnTimer -= Time.DeltaTime;
+            if (spawnTimer <= 0) {
+                spawnTimer = spawnRate;
                 //create a new obsticle at the fisrt avalable posotion in the array
                 for (int i = 0; i < obsticles.Length; i++) {
                     if (obsticles[i] != null) continue;
@@ -41,17 +42,17 @@ namespace MohawkGame2D
                 }
             }
 
-            //draw all existing obsticles
+            //update all existing obsticles
             for (int i = 0; i < obsticles.Length; i++) {
-                    if (obsticles[i] == null) continue;
-                    obsticles[i].Update();
+                if (obsticles[i] == null) continue;
+                obsticles[i].position.X -= scrollSpeed * Time.DeltaTime;
+                obsticles[i].Update();
+                //delete any obsticles that are offscreen
+                if (obsticles[i].position.X < -obsticles[i].size.X) obsticles[i] = null; //ignore the error; this is how you delete objects
             }
-            // Loading sprites
-            
-            Vector2 position = Vector2.Zero;
-            Graphics.Draw(standing, position);
-            Graphics.Draw(crouching, position);
-            Graphics.Draw(banana, position);
+
+            player.basePosition.X -= scrollSpeed * Time.DeltaTime;
+            player.Update(obsticles);
         }
     }
 

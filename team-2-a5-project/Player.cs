@@ -8,7 +8,7 @@ namespace MohawkGame2D
 {
     public class Player
     {
-        public Vector2 basePosition = new Vector2(300, 700);
+        public Vector2 basePosition = new Vector2(900, 0);
         //the head and body positions need to have inital values but it doesn't matter what
         public Vector2 headPosition = new Vector2(0, 0);
         public Vector2 bodyPosition = new Vector2(0, 0);
@@ -22,22 +22,26 @@ namespace MohawkGame2D
         float tiltSpeed = 50;
         float fallTiltScale = 0.5f;
         bool onGround = true;
+        float ground;
         float gravity = 500;
         float vertSpeed = 0;
         float jumpStrength = 300;
         float jumpHoldStrength = 300;
         bool jumping = false;
+        bool gameOver = false;
 
-        public void Setup()
+        public void Setup(float ground)
         {
             height = fullHeight;
+            this.ground = ground;
+            basePosition.Y = ground - radius;
         }
 
-        public void Update()
+        public void Update(Obstacle[] obstacles)
         {
             PlayerInput();
             Logic();
-            //Colisions();
+            Collisions(obstacles);
             Render();
         }
 
@@ -61,7 +65,6 @@ namespace MohawkGame2D
             //jump, only when on ground
             if (Input.IsKeyboardKeyPressed(KeyboardKey.Up) && onGround) {
                 vertSpeed = jumpStrength;
-                onGround = false;
                 jumping = true;
             }
             //jump higher by holding down the button; keep increasing the velocity, slower than gravity
@@ -95,6 +98,62 @@ namespace MohawkGame2D
             //body
             bodyPosition.X = basePosition.X + height / 2 * MathF.Sin(angle * degree);
             bodyPosition.Y = basePosition.Y - height / 2 * MathF.Cos(angle * degree);
+        }
+
+        //handles collision logic with the ground and obsticles
+        void Collisions(Obstacle[] obstacles)
+        {
+            //stop falling when hitting the ground ground
+            if (basePosition.Y + radius >= ground) {
+                onGround = true;
+                basePosition.Y = ground - radius;
+                vertSpeed = 0;
+            } else onGround = false;
+
+            //game over when hit left edge of screen
+            if (basePosition.X - radius <= 0) {
+                gameOver = true;
+                return;
+            }
+
+            //bound to the right side of the screen
+            if (basePosition.X + radius >= Window.Width) {
+                float difference = Window.Width - basePosition.X - radius;
+                basePosition.X += difference;
+                bodyPosition.X += difference;
+                headPosition.X += difference;
+            }
+
+            //game over when head hits ground
+            if (headPosition.Y + radius >= ground) {
+                gameOver = true;
+                return;
+            }
+
+            //game over when hit obsticle
+            //check each existing obsticle
+            for (int i = 0; i < obstacles.Length; i++) {
+                if (obstacles[i] == null) continue;
+                //circle to box collision for each hitbox
+                //bottom
+                if (basePosition.X + radius >= obstacles[i].position.X && basePosition.X - radius <= obstacles[i].position.X + obstacles[i].size.X &&
+                    basePosition.Y + radius >= obstacles[i].position.Y && basePosition.Y - radius <= obstacles[i].position.Y + obstacles[i].size.Y) {
+                gameOver = true;
+                return;
+                }
+                //body
+                if (bodyPosition.X + radius >= obstacles[i].position.X && bodyPosition.X - radius <= obstacles[i].position.X + obstacles[i].size.X &&
+                    bodyPosition.Y + radius >= obstacles[i].position.Y && bodyPosition.Y - radius <= obstacles[i].position.Y + obstacles[i].size.Y) {
+                gameOver = true;
+                return;
+                }
+                //head
+                if (headPosition.X + radius >= obstacles[i].position.X && headPosition.X - radius <= obstacles[i].position.X + obstacles[i].size.X &&
+                    headPosition.Y + radius >= obstacles[i].position.Y && headPosition.Y - radius <= obstacles[i].position.Y + obstacles[i].size.Y) {
+                gameOver = true;
+                return;
+                }
+            }
         }
 
         //draw the player
