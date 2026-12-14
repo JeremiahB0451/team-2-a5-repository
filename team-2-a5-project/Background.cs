@@ -13,13 +13,13 @@ public class Background
         Draw.FillColor = Color.White;
         Draw.LineSize = 0;
 
-        Draw.Circle(cloudX, 80, 35);
-        Draw.Circle(cloudX + 20, 65, 40);
-        Draw.Circle(cloudX + 40, 80, 35);
+        Draw.Circle(cloudX, 160, 70);
+        Draw.Circle(cloudX + 40, 130, 80);
+        Draw.Circle(cloudX + 80, 160, 70);
 
-        Draw.Circle(secondCloudX, 130, 35);
-        Draw.Circle(secondCloudX + 20, 115, 40);
-        Draw.Circle(secondCloudX + 40, 130, 35);
+        Draw.Circle(secondCloudX, 260, 70);
+        Draw.Circle(secondCloudX + 40, 230, 80);
+        Draw.Circle(secondCloudX + 80, 260, 70);
 
         Draw.FillColor = previousFill;
         Draw.LineSize = previousLineSize;
@@ -35,6 +35,13 @@ public class Background
         if (secondCloudX - 20 >= Window.Width)
         {
             secondCloudX = -70;
+
+
+            Draw.LineSize = 0;
+
+            // Sun
+            Draw.FillColor = Color.Yellow;
+            Draw.Circle(Window.Width - 100, 75, 35);
         }
     }
 }

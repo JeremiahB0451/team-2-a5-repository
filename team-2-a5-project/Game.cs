@@ -6,7 +6,7 @@ public class Game
 
     public void Setup()
     {
-        Window.SetSize(800, 800);
+        Window.SetSize(1920, 1080);
     }
 
     public void Update()
