@@ -12,6 +12,14 @@ public class Background
 
         Draw.FillColor = Color.White;
         Draw.LineSize = 0;
+        Draw.LineSize = 0;
+
+        // Draw the grass
+        Draw.FillColor = Color.Green;
+        Draw.Rectangle(0, Window.Height - 60, Window.Width, 60);
+
+        // Set the color for the clouds
+        Draw.FillColor = Color.White;
 
         Draw.Circle(cloudX, 160, 70);
         Draw.Circle(cloudX + 40, 130, 80);
