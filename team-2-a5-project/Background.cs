@@ -18,10 +18,14 @@ public class Background
         Draw.FillColor = Color.Green;
         Draw.Rectangle(0, Window.Height - 60, Window.Width, 60);
 
+        // Sin in the topright corner
+        Draw.FillColor = Color.Yellow;
+        Draw.Circle(Window.Width - 100, 100, 60);
+
         // Set the color for the clouds
         Draw.FillColor = Color.White;
 
-        Draw.Circle(cloudX, 160, 70);
+        Draw.Circle(cloudX , 160, 70);
         Draw.Circle(cloudX + 40, 130, 80);
         Draw.Circle(cloudX + 80, 160, 70);
 
