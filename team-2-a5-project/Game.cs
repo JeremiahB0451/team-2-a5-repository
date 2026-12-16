@@ -9,9 +9,9 @@ namespace MohawkGame2D
         private Background background = new Background();
         Obstacle[] obsticles = new Obstacle[20];
         float ground = 800; //y position of the ground
-        float scrollSpeed = 20;
+        float scrollSpeed = 120;
         float spawnTimer = 3; //value here is starting value
-        float spawnRate = 20; //time between spawns
+        float spawnRate = 21; //time between spawns
         float score = 0; //time survived
         float highscore = 0;
         bool gameOver = false;
@@ -114,7 +114,7 @@ namespace MohawkGame2D
         {
             //reset variables
             gameOver = false;
-            scrollSpeed = 20;
+            scrollSpeed = 120;
             spawnTimer = 3;
             score = 0;
             //reset the player

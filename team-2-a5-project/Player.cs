@@ -18,15 +18,15 @@ namespace MohawkGame2D
         float duckHeight = 100; //while ducking
         float angle = 0; //0 = upward, positive = clockwise; in degrees for ease of understanding
         static float degree = MathF.PI / 180; //to convert from rad to degrees
-        float moveSpeed = 200;
+        float moveSpeed = 235;
         float tiltSpeed = 50;
         float fallTiltScale = 0.5f;
         bool onGround = true;
         float ground;
         float gravity = 500;
         float vertSpeed = 0;
-        float jumpStrength = 300;
-        float jumpHoldStrength = 300;
+        float jumpStrength = 345;
+        float jumpHoldStrength = 360;
         bool jumping = false;
         public bool gameOver = false;
 
