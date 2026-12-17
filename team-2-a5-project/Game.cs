@@ -24,6 +24,9 @@ namespace MohawkGame2D
         Sound fail;
         Music music;
 
+        // Font
+        Font yameno;
+
         public void Setup()
         {
             player.Setup(ground);
@@ -38,6 +41,9 @@ namespace MohawkGame2D
             fail = Audio.LoadSound("../../../../assets/audio/fail.wav");
             music = Audio.LoadMusic("../../../../assets/audio/music.mp3");
             Audio.Play(music);
+
+            // Load font
+            yameno = Text.LoadFont("../../../../assets/fonts/yameno.otf");
         }
 
         public void Update()
@@ -119,6 +125,7 @@ namespace MohawkGame2D
             if (!gameOver)
             {
                 score += Time.DeltaTime;
+                Text.Font = yameno;
                 Text.Draw($"Time Survived: {MathF.Floor(score)}s", 10, 10);
             }
 
