@@ -15,14 +15,12 @@ namespace MohawkGame2D
         float score = 0; //time survived
         float highscore = 0;
         bool gameOver = false;
-        Texture2D standing;
-        Texture2D crouching;
+        
         Texture2D banana;
         public void Setup()
         {
             player.Setup(ground);
-            standing = Graphics.LoadTexture("../../../../assets/graphics/standing.png");
-            crouching = Graphics.LoadTexture("../../../../assets/graphics/crouching.png");
+
             banana = Graphics.LoadTexture("../../../../assets/graphics/banana.png");
 
             // Window settings

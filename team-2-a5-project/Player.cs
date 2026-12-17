@@ -30,11 +30,19 @@ namespace MohawkGame2D
         bool jumping = false;
         public bool gameOver = false;
 
+        // Player sprites
+        Texture2D standing;
+        Texture2D crouching;
+
         public void Setup(float ground)
         {
             height = fullHeight;
             this.ground = ground;
             basePosition.Y = ground - radius;
+
+            // Load player sprites
+            standing = Graphics.LoadTexture("../../../../assets/graphics/standing.png");
+            crouching = Graphics.LoadTexture("../../../../assets/graphics/crouching.png");
         }
 
         public void Update(Obstacle[] obstacles)
@@ -166,6 +174,15 @@ namespace MohawkGame2D
             Draw.Circle(headPosition, radius); //head
             Draw.Circle(bodyPosition, radius); //body
             Draw.Line(basePosition, headPosition); //connecting line
+
+            // Sprite
+            Vector2 spritePosition = (basePosition + headPosition) / 2;
+
+            Graphics.Rotation = angle;
+
+            Graphics.Draw(standing, spritePosition, new Vector2(standing.Width / 2, standing.Height / 2));
+
+            
         }
     }
 }
