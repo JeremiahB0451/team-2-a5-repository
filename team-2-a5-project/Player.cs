@@ -168,7 +168,7 @@ namespace MohawkGame2D
         void Render() {
             //hitboxes
             Draw.SetLineSize(1);
-            Draw.SetLineColor(Color.Black);
+            Draw.SetLineColor(Color.Clear);
             Draw.SetFillColor(Color.Clear);
             Draw.Circle(basePosition, radius); //foot
             Draw.Circle(headPosition, radius); //head
@@ -180,8 +180,14 @@ namespace MohawkGame2D
 
             Graphics.Rotation = angle;
 
-            Graphics.Draw(standing, spritePosition, new Vector2(standing.Width / 2, standing.Height / 2));
-
+            if (Input.IsKeyboardKeyDown(KeyboardKey.Down))
+            {
+                Graphics.Draw(crouching, spritePosition, new Vector2(crouching.Width / 2, crouching.Height / 2));
+            }
+            else
+            {
+                Graphics.Draw(standing, spritePosition, new Vector2(standing.Width / 2, standing.Height / 2));
+            }
             
         }
     }
