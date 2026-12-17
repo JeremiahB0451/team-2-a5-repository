@@ -65,7 +65,7 @@ namespace MohawkGame2D
                         if (obsticles[i] != null) continue;
                         obsticles[i] = new Obstacle();
                         obsticles[i].Setup(ground);
-                        return;
+                        break;
                     }
                 }
             }
