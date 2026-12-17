@@ -20,7 +20,8 @@ namespace MohawkGame2D
         Texture2D grass;
         float grassX = 0;
 
-        // Music
+        // Audio for game over and music
+        Sound fail;
         Music music;
 
         public void Setup()
@@ -33,12 +34,10 @@ namespace MohawkGame2D
             // Load grass texture
             grass = Graphics.LoadTexture("../../../../assets/graphics/grass.png");
 
-            // Load music
+            // Load audio and play music
+            fail = Audio.LoadSound("../../../../assets/audio/fail.wav");
             music = Audio.LoadMusic("../../../../assets/audio/music.mp3");
-            if (Audio.IsPlaying(music) == false)
-            {
-                Audio.Play(music);
-            }
+            Audio.Play(music);
         }
 
         public void Update()
@@ -83,6 +82,11 @@ namespace MohawkGame2D
                     gameOver = true;
                     scrollSpeed = 0;
                     if (score > highscore) highscore = score;
+
+                    // Stop music and play game over jingle when gameOver
+                    Audio.Play(fail);
+                    Audio.Stop(music);
+
                     //if you want to put an effect here (like an explosion or death animation):
                     //create a new variable as a timer
                     //start drawing the effect at the player position
@@ -148,6 +152,9 @@ namespace MohawkGame2D
             player.Setup(ground);
             //clear obscicles
             for (int i = 0; i < obsticles.Length; i++) obsticles[i] = null;
+
+            // Restart music
+            Audio.Play(music);
         }
     }
 
