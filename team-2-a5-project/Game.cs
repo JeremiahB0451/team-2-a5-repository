@@ -20,6 +20,9 @@ namespace MohawkGame2D
         Texture2D grass;
         float grassX = 0;
 
+        // Music
+        Music music;
+
         public void Setup()
         {
             player.Setup(ground);
@@ -29,6 +32,13 @@ namespace MohawkGame2D
 
             // Load grass texture
             grass = Graphics.LoadTexture("../../../../assets/graphics/grass.png");
+
+            // Load music
+            music = Audio.LoadMusic("../../../../assets/audio/music.mp3");
+            if (Audio.IsPlaying(music) == false)
+            {
+                Audio.Play(music);
+            }
         }
 
         public void Update()
