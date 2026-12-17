@@ -18,6 +18,7 @@ namespace MohawkGame2D
 
         // Grass texture
         Texture2D grass;
+        float grassX = 0;
 
         public void Setup()
         {
@@ -86,7 +87,20 @@ namespace MohawkGame2D
             Draw.SetLineColor(Color.Black);
             Draw.SetLineSize(1);
             Draw.Line(0, ground, Window.Width, ground);
-            Graphics.Draw(grass, 0, ground);
+
+            // Make ground texture scroll with the rest of the game
+            {
+                grassX -= scrollSpeed * Time.DeltaTime;
+
+                // Reset texture position once it has scrolled off-screen
+                if (grassX <= -grass.Width)
+                {
+                    grassX += grass.Width;
+                }
+                // Draw the texture twice next to each other to make scrolling look seamless
+                Graphics.Draw(grass, new Vector2(grassX, ground));
+                Graphics.Draw(grass, new Vector2(grassX + grass.Width, ground));
+            }
 
             if (!gameOver)
             {
