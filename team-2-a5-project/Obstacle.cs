@@ -11,8 +11,18 @@ namespace MohawkGame2D
         public Vector2 size;
         int type = Random.Integer(0, 3);
 
+        // Obstacle sprites
+        Texture2D groundwall;
+        Texture2D spikes;
+        Texture2D skywall;
+
         public void Setup(float ground) //needs the y position of the ground
         {
+            // Load obstacle sprites
+            groundwall = Graphics.LoadTexture("../../../../assets/graphics/groundwall.png");
+            spikes = Graphics.LoadTexture("../../../../assets/graphics/spikes.png");
+            skywall = Graphics.LoadTexture("../../../../assets/graphics/skywall.png");
+
             //start at right edge of screen
             position.X = Window.Width;
 
@@ -20,17 +30,17 @@ namespace MohawkGame2D
             switch (type)
             {
                 case 0:
-                    //bacic ground obsticle
+                    //bacic ground obsticle (groundwall)
                     size = new Vector2(150, 300);
                     position.Y = ground - size.Y;
                     return;
                 case 1:
-                    //wide and short obsticle
+                    //wide and short obsticle (spikes)
                     size = new Vector2(300, 150);
                     position.Y = ground - size.Y;
                     return;
                 case 2:
-                    //floating obsticle to duck under
+                    //floating obsticle to duck under (skywall)
                     size = new Vector2(200, 600);
                     position.Y = ground - size.Y - 200;
                     return;                      // ^ :the distance from the ground
@@ -41,9 +51,27 @@ namespace MohawkGame2D
         {
             //draw hitbox
             Draw.SetFillColor(Color.Clear);
-            Draw.SetLineColor(Color.Black);
+            Draw.SetLineColor(Color.Clear);
             Draw.SetLineSize(1);
             Draw.Rectangle(position, size);
+
+
+            // Draw obstacle sprites
+            switch (type)
+            {
+                case 0:
+                    //bacic ground obsticle (groundwall)
+                    Graphics.Draw(groundwall, position);
+                    break;
+                case 1:
+                    //wide and short obsticle (spikes)
+                    Graphics.Draw(spikes, position);
+                    break;
+                case 2:
+                    //floating obsticle to duck under (skywall)
+                    Graphics.Draw(skywall, position);
+                    break;
+            }
         }
     }
 }

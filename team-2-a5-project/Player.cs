@@ -175,7 +175,7 @@ namespace MohawkGame2D
             Draw.Circle(bodyPosition, radius); //body
             Draw.Line(basePosition, headPosition); //connecting line
 
-            // Sprite
+            // Draw the player's sprites
             Vector2 spritePosition = (basePosition + headPosition) / 2;
 
             Graphics.Rotation = angle;
@@ -188,7 +188,8 @@ namespace MohawkGame2D
             {
                 Graphics.Draw(standing, spritePosition, new Vector2(standing.Width / 2, standing.Height / 2));
             }
-            
+
+            Graphics.Rotation = 0;
         }
     }
 }

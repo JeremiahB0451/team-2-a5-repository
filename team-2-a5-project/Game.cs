@@ -16,12 +16,9 @@ namespace MohawkGame2D
         float highscore = 0;
         bool gameOver = false;
         
-        Texture2D banana;
         public void Setup()
         {
             player.Setup(ground);
-
-            banana = Graphics.LoadTexture("../../../../assets/graphics/banana.png");
 
             // Window settings
             Window.SetSize(1920, 1080);
