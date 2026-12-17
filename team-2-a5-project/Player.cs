@@ -30,9 +30,10 @@ namespace MohawkGame2D
         bool jumping = false;
         public bool gameOver = false;
 
-        // Player sprites
+        // Player sprites and audio
         Texture2D standing;
         Texture2D crouching;
+        Sound jump;
 
         public void Setup(float ground)
         {
@@ -40,9 +41,10 @@ namespace MohawkGame2D
             this.ground = ground;
             basePosition.Y = ground - radius;
 
-            // Load player sprites
+            // Load player sprites and audio
             standing = Graphics.LoadTexture("../../../../assets/graphics/standing.png");
             crouching = Graphics.LoadTexture("../../../../assets/graphics/crouching.png");
+            jump = Audio.LoadSound("../../../../assets/audio/jump.wav");
         }
 
         public void Update(Obstacle[] obstacles)
@@ -74,6 +76,9 @@ namespace MohawkGame2D
             if (Input.IsKeyboardKeyPressed(KeyboardKey.Up) && onGround) {
                 vertSpeed = jumpStrength;
                 jumping = true;
+                
+                // Play jump sound effect when the player jumps
+                Audio.Play(jump);
             }
             //jump higher by holding down the button; keep increasing the velocity, slower than gravity
             if (Input.IsKeyboardKeyDown(KeyboardKey.Up) && jumping) vertSpeed += jumpHoldStrength * Time.DeltaTime;
