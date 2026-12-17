@@ -15,13 +15,19 @@ namespace MohawkGame2D
         float score = 0; //time survived
         float highscore = 0;
         bool gameOver = false;
-        
+
+        // Grass texture
+        Texture2D grass;
+
         public void Setup()
         {
             player.Setup(ground);
 
             // Window settings
             Window.SetSize(1920, 1080);
+
+            // Load grass texture
+            grass = Graphics.LoadTexture("../../../../assets/graphics/grass.png");
         }
 
         public void Update()
@@ -76,10 +82,11 @@ namespace MohawkGame2D
                 }
             }
 
-            //placeholder visual for ground
+            // Draw the ground
             Draw.SetLineColor(Color.Black);
             Draw.SetLineSize(1);
             Draw.Line(0, ground, Window.Width, ground);
+            Graphics.Draw(grass, 0, ground);
 
             if (!gameOver)
             {
