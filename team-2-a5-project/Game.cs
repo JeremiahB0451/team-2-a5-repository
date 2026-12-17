@@ -42,8 +42,9 @@ namespace MohawkGame2D
             music = Audio.LoadMusic("../../../../assets/audio/music.mp3");
             Audio.Play(music);
 
-            // Load font
+            // Load custom font and make all text this font by default
             yameno = Text.LoadFont("../../../../assets/fonts/yameno.otf");
+            Text.Font = yameno;
         }
 
         public void Update()
@@ -125,7 +126,8 @@ namespace MohawkGame2D
             if (!gameOver)
             {
                 score += Time.DeltaTime;
-                Text.Font = yameno;
+                Text.Size = 50;
+                Text.Color = Color.Cyan;
                 Text.Draw($"Time Survived: {MathF.Floor(score)}s", 10, 10);
             }
 
@@ -133,6 +135,7 @@ namespace MohawkGame2D
             if (gameOver)
             {
                 Text.Size = 100;
+                Text.Color = Color.Cyan;
                 Text.Draw("GAME OVER", 700, 200);
                 Text.Size = 50;
                 Text.Draw($" Time Survived: {MathF.Floor(score)}s\n\n\n" +
